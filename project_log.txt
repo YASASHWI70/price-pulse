@@ -21,8 +21,8 @@ categories, comparison countries and date range.
 Question: Did prices in Ireland rise faster than in the rest of Europe
 during the cost-of-living crisis, and which categories drove it?
 
-Draft headline: Lower Overall, Higher at Home: Irish Prices vs Europe,
-2019–2025 (to be updated once the chart is built)
+Headline: Lower Overall, Higher at Home: Irish Prices vs Europe,
+2019–2025 (kept as the final report title)
 
 What I found in the full data:
 - CSO CPM15: 136 categories, incl. 7 special groups (codes ZZZ1–ZZZ7,
@@ -33,7 +33,8 @@ What I found in the full data:
   euro area). 22,008 missing values. Flags: d = 308,971, u = 17,603,
   b = 1,561, du = 819, e = 184.
 - Ireland's values match in both sources (e.g. All items peak 9.6%,
-  June 2022), which confirms the two datasets agree.
+  June 2022), which confirms the two datasets agree (checked in detail
+  on 15 Nov: all values within 0.1).
 
 Decisions and reasons:
 1. Categories: All items, Energy, Food and non-alcoholic beverages,
@@ -81,7 +82,7 @@ Started with 244,800 rows and 8 columns.
 4. Removed 4 columns: STATISTIC, Statistic Label, Month, UNIT
    Why: they had the same value in every row or repeated another column.
 
-5. Renamed columns to: month, coicop_code, category, value
+5. Renamed columns to: month, coicop_code, category_full, value
    Why: the old names were confusing (e.g. C01779V04002).
 
 6. Changed the All-items code from "-" to "00"
@@ -90,7 +91,8 @@ Started with 244,800 rows and 8 columns.
 7. Changed month from 201901 to a real date (2019-01-01)
    Why: so the chart orders months correctly and dates match Eurostat.
 
-8. Added short category names and a geo column = Ireland
+8. Added short category names (category), a geo column = Ireland, and
+   removed category_full
    Why: short names fit the chart, and both datasets need the same columns.
 
 Final result: 336 rows, 5 columns, 0 missing values.
@@ -134,19 +136,38 @@ Started with 3,533,048 rows (only 5 of 10 columns loaded).
 Final result: 9,408 rows, 5 columns, 0 missing values, 28 places.
 
 
+15 Nov 2026 – Yasashwi – Combining the two datasets
+
+1. Lined up Ireland from both sources (same month, country, code,
+   category) → 336 matching rows
+   Why: Ireland is in both tables, so we check the sources agree
+   before combining them.
+
+2. Compared the values: 316 of 336 match exactly. 20 differ, all by
+   only 0.1, and all in Energy.
+   Why: the CSO calculates rates from index numbers rounded to one
+   decimal, and Energy is built from several rounded numbers, so the
+   last decimal can differ. 0.1 is too small to see on a chart.
+
+3. Removed Ireland from the Eurostat table, then stacked the two
+   tables together → 9,408 rows, 5 columns
+   Why: otherwise every Irish month would appear twice. The CSO
+   figures are kept for Ireland because they are the national source.
+
+
 15 Nov 2026 – Yasashwi – Saving the clean data
 
 1. Sorted rows by country, category, month
    Why: easier to check, and each country's line is in time order.
 
 2. Saved as data/clean_data.csv (no index column)
-   Why: this is the handover file for Priyanka's chart notebook.
+   Why: this is the handover file for the chart notebook (2_chart.ipynb).
    It's small, so it goes on GitHub (raw files don't).
 
 3. Reloaded it to check: 9,408 rows, 5 columns.
    Found that codes must be loaded as text, or 00/01/04 become 0/1/4.
    Dates must also be parsed back into dates.
-   Added the correct loading line to the README for Priyanka.
+   Added the correct loading code to the README.
 
 
 19 Nov 2026 – Priyanka – Setup and planning
@@ -199,7 +220,7 @@ clean data file.
 2. Added a line at 0%
    Why: Shows when prices were falling.
 
-3. Hover shows the month and the Ireland and Eurozone values
+3. Hover shows the month and the Ireland and Euro area values
    Why: Readers can check exact numbers.
 
 4. Moved the legend under the chart and added a source note

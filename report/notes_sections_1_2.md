@@ -79,7 +79,7 @@ The rest of this file is the detail for report sections 1 and 2.
 - **Title:** EU Harmonised Index of Consumer Prices (HICP) by commodity group (monthly)
 - **Publisher:** Central Statistics Office (CSO), Ireland
 - **Link:** https://data.cso.ie/table/CPM15
-- **Listed on:** CSO High-Value Datasets page (makes us eligible for the CSO event)
+- **Listed on:** CSO High-Value Datasets page
 - **Downloaded:** 27 Oct 2026, full dataset, CSV, "Codes" switched on
 - **Size:** 33.9 MB, 244,800 rows × 8 columns
 - **Contents:** 5 statistics × 360 months (Jan 1996 – Dec 2025) × 136 commodity groups
